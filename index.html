@@ -216,7 +216,17 @@ body{margin:0;background:#F0EFEB}
 .m .ini{font-size:54px}
 .extag{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(240,239,235,.78);border:1px solid rgba(18,23,27,.14);padding:5px 9px;border-radius:999px;color:rgba(18,23,27,.88)}
 .tinfo{display:flex;flex-direction:column;gap:6px;min-width:0}
-.tname{font-family:Righteous,system-ui,sans-serif;font-size:21px;line-height:1.15}
+.tname{font-family:Righteous,system-ui,sans-serif;font-size:21px;line-height:1.15;color:#FF0042;overflow-wrap:anywhere}
+.timg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pinfo > .tagline{align-self:flex-start}
+.ph.has::after,.gmain.has::after,.gth::after{display:none}
+.tcard:hover .timg{transform:scale(1.04)}
+.ph .timg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.club.nof{display:block}
+.tig{color:#FF0042;overflow-wrap:anywhere}
+.soc{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid rgba(18,23,27,.1);font-size:15px;color:#12171B;text-decoration:none}
+.soc b{font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.soc:hover b{color:#3A0011}
 .m .tname{font-size:18px}
 .tmeta{font-size:14px;color:rgba(18,23,27,.68)}
 
@@ -257,17 +267,25 @@ body{margin:0;background:#F0EFEB}
 .wplay{position:absolute;top:14px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(18,23,27,.25);display:grid;place-items:center}
 
 /* footer */
-.foot{border-top:1px solid rgba(18,23,27,.08);padding:64px 0 40px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:32px}
-.m .fgrid{grid-template-columns:1fr 1fr;gap:28px}
-.fcol{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.fcol h4{font-family:'Work Sans',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,23,27,.6);margin-bottom:6px}
-.flink{background:none;border:0;color:#12171B;font-size:15px;padding:0;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.flink:hover{color:#3A0011}
-.join{padding:24px;border-radius:20px;border:1px solid rgba(255,0,66,.45);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.m .join{grid-column:1 / -1}
-.m .fbrand{grid-column:1 / -1}
-.fbase{margin-top:48px;padding-top:24px;border-top:1px solid rgba(18,23,27,.08);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(18,23,27,.6)}
+.foot{background:#12171B;color:#F0EFEB;padding:88px 0 0;overflow:hidden;border-top:4px solid #FF0042}
+.m .foot{padding-top:56px}
+.fword{font-family:Righteous,system-ui,sans-serif;font-weight:400;font-size:min(30vw,410px);line-height:.72;letter-spacing:-.07em;color:#F0EFEB;margin:0 0 72px;display:flex;flex-direction:column;align-items:flex-start}
+.fword span{display:block;padding-right:.09em;white-space:nowrap}
+.fword span+span{margin-top:-.17em}
+.fdot{display:inline-block;width:.13em;height:.13em;border-radius:50%;background:#FF0042;margin-left:.1em;vertical-align:baseline}
+.fline{display:flex;align-items:center;flex-wrap:wrap;border-top:1px solid rgba(240,239,235,.16);padding:22px 0 26px}
+.fitem{font-family:'Work Sans',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F0EFEB;padding:0 18px;min-height:28px;display:inline-flex;align-items:center}
+.fitem:first-child{padding-left:0}
+.foot .flink{background:none;border:0;cursor:pointer;text-decoration:none}
+.foot .fitem{border-left:1px solid rgba(240,239,235,.22)}
+.foot .fitem:first-child{border-left:0}
+.foot .fitem.flink{color:#F0EFEB}
+.foot .fitem.flink:hover{color:#FF0042}
+.fcopy{color:rgba(240,239,235,.55);margin-left:auto}
+.m .fword{margin-bottom:48px;font-size:30vw}
+.m .fline{gap:6px 22px}
+.m .foot .fitem{font-size:11px;padding:0;border-left:0}
+.m .fcopy{margin-left:0;flex-basis:100%}
 
 /* catalog */
 .club{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
@@ -573,11 +591,11 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
 .pring:hover{animation-play-state:paused}
 @keyframes pspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .pcd{position:absolute;left:0;top:0;width:0;height:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pcd-btn{all:unset;position:absolute;left:calc(var(--cw) / -2);top:calc(-1 * var(--R) - var(--chh) / 2);width:var(--cw);height:var(--chh);cursor:pointer}
+.pcd-btn{all:unset;pointer-events:auto;position:absolute;left:calc(var(--cw) / -2);top:calc(-1 * var(--R) - var(--chh) / 2);width:var(--cw);height:var(--chh);cursor:pointer}
 .pcd-btn:focus-visible .pcd-in{outline:2px solid #FF0042;outline-offset:4px}
 .pcd-in{--va:clamp(0, calc((var(--p, 0) - .22 - var(--k) * .012) * 14), 1);--vd:clamp(0, calc((.72 - var(--k) * .012 - var(--p, 0)) * 14), 1);--v:min(var(--va), var(--vd));--lift:0px;--sc:1;position:absolute;inset:0;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#F0EFEB;border:1px solid rgba(18,23,27,.14);box-shadow:0 10px 30px rgba(18,23,27,.10);opacity:var(--v);transform:translateY(calc((1 - var(--v)) * 70px - var(--lift))) scale(calc((.82 + .18 * var(--v)) * var(--sc)));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
 .pcd-in.on{--lift:46px;--sc:1.12;border-color:#FF0042;box-shadow:0 18px 44px rgba(255,0,66,.22)}
-.porta:not([data-live="1"]) .pcd-btn{pointer-events:none}
+.porta:not([data-live="1"]) .pcd-btn{pointer-events:none !important}
 .pth{position:relative;flex:1;display:block}
 .pth::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(18,23,27,.035) 0 1px,transparent 1px 14px)}
 .pth .extag{top:8px;left:8px;font-size:9px;padding:3px 7px}
@@ -717,40 +735,6 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="sechead">
-        <div>
-          <p class="eyebrow">Alpha Club</p>
-          <h2>Talentos destacados</h2>
-          <p class="lead">Encuentra el talento. Nosotros hacemos que suceda.</p>
-        </div>
-        <div class="sarrows">
-          <sc-if value="{{slider.show}}" hint-placeholder-val="{{ false }}">
-            <span>
-              <button class="iconbtn" onClick="{{slider.prev}}" disabled="{{slider.noPrev}}" aria-label="Talentos anteriores"><svg class="ic cr" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
-              <button class="iconbtn" onClick="{{slider.next}}" disabled="{{slider.noNext}}" aria-label="Talentos siguientes"><svg class="ic cr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-            </span>
-          </sc-if>
-          <button class="btn btn-o btn-s" onClick="{{goClub}}">Ver todo el catálogo
-            <svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </button>
-        </div>
-      </div>
-      <div class="strack" ref="{{setTrack}}" aria-label="Talentos destacados">
-        <sc-for list="{{featured}}" as="t" hint-placeholder-count="4">
-          <button class="tcard" onClick="{{t.open}}" aria-label="{{t.aria}}">
-            <span class="{{t.phCls}}"><span class="ini">{{t.ini}}</span><span class="extag">Ejemplo</span></span>
-            <span class="tinfo">
-              <span class="tname">{{t.name}}</span>
-              <span class="tmeta">{{t.typeLabel}} · {{t.city}}</span>
-            </span>
-          </button>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
   <section class="sec alt">
     <div class="wrap">
       <div class="sechead">
@@ -829,23 +813,31 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
     <div class="wrap">
       <div class="sechead">
         <div>
-          <p class="eyebrow">Alpha Media</p>
-          <h2>Planes integrales</h2>
+          <p class="eyebrow">Alpha Club</p>
+          <h2>Talentos destacados</h2>
+          <p class="lead">Encuentra el talento. Nosotros hacemos que suceda.</p>
+        </div>
+        <div class="sarrows">
+          <sc-if value="{{slider.show}}" hint-placeholder-val="{{ false }}">
+            <span>
+              <button class="iconbtn" onClick="{{slider.prev}}" disabled="{{slider.noPrev}}" aria-label="Talentos anteriores"><svg class="ic cr" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+              <button class="iconbtn" onClick="{{slider.next}}" disabled="{{slider.noNext}}" aria-label="Talentos siguientes"><svg class="ic cr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+            </span>
+          </sc-if>
+          <button class="btn btn-o btn-s" onClick="{{goClub}}">Ver todo el catálogo
+            <svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
         </div>
       </div>
-      <div class="pgrid">
-        <sc-for list="{{pkgs}}" as="p" hint-placeholder-count="3">
-          <div class="pcard">
-            <h3>{{p.name}}</h3>
-            <span class="pill lg">{{p.basePriceText}}</span>
-            <p class="desc">{{p.tagline}}</p>
-            <ul class="plist">
-              <sc-for list="{{p.inc4}}" as="x" hint-placeholder-count="4">
-                <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{x.txt}}</span></li>
-              </sc-for>
-            </ul>
-            <div class="pfoot"><button class="btn btn-o btn-w" onClick="{{goPlanes}}">Ver detalles y personalizar</button></div>
-          </div>
+      <div class="strack" ref="{{setTrack}}" aria-label="Talentos destacados">
+        <sc-for list="{{featured}}" as="t" hint-placeholder-count="4">
+          <button class="tcard" onClick="{{t.open}}" aria-label="{{t.aria}}">
+            <span class="{{t.phCls}}"><sc-if value="{{t.hasCover}}" hint-placeholder-val="{{ true }}"><img class="timg" src="{{t.cover}}" alt="" loading="lazy"></sc-if><sc-if value="{{t.noCover}}" hint-placeholder-val="{{ false }}"><span class="ini">{{t.ini}}</span></sc-if></span>
+            <span class="tinfo">
+              <span class="tname">{{t.name}}</span>
+              <span class="tmeta">{{t.typeLabel}}</span>
+            </span>
+          </button>
         </sc-for>
       </div>
     </div>
@@ -885,82 +877,17 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
       <div class="phead">
         <p class="eyebrow">Alpha Club</p>
         <h1>Encuentra el talento. Nosotros hacemos que suceda.</h1>
-        <p class="muted">Modelos, influencers, creadores de contenido, actores y marcas personales. Todos los perfiles de esta versión son de ejemplo.</p>
+        <p class="muted">Modelos, influencers, creadores de contenido, actores y marcas personales.</p>
       </div>
-      <div class="club">
-        <div class="ftoggle">
-          <button class="btn btn-o btn-s" onClick="{{toggleFilters}}" aria-expanded="{{filtersExpanded}}">
-            <svg class="ic sm" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"></path></svg> Filtros{{activeFilterText}}
-          </button>
-          <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><button class="btn-g btn" onClick="{{clearFilters}}">Limpiar</button></sc-if>
-        </div>
-        <sc-if value="{{filtersShown}}" hint-placeholder-val="{{ true }}">
-        <aside class="filters" aria-label="Filtros">
-          <div class="fgroup">
-            <span>Tipo de talento</span>
-            <div class="chips">
-              <sc-for list="{{typeChips}}" as="c" hint-placeholder-count="6">
-                <button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}">{{c.label}}</button>
-              </sc-for>
-            </div>
-          </div>
-          <label class="lbl">Ciudad
-            <select class="in" value="{{filters.city}}" onChange="{{onCity}}">
-              <option value="all">Todas</option>
-              <option value="Cartagena">Cartagena</option>
-              <option value="Barranquilla">Barranquilla</option>
-              <option value="Bogotá">Bogotá</option>
-              <option value="Medellín">Medellín</option>
-            </select>
-          </label>
-          <label class="lbl">Rango de edad
-            <select class="in" value="{{filters.age}}" onChange="{{onAge}}">
-              <option value="all">Todas</option>
-              <option value="18-24">18 a 24 años</option>
-              <option value="25-34">25 a 34 años</option>
-              <option value="35+">35 años o más</option>
-            </select>
-          </label>
-          <label class="lbl">Nicho
-            <select class="in" value="{{filters.niche}}" onChange="{{onNiche}}">
-              <option value="all">Todos</option>
-              <option value="Moda">Moda</option>
-              <option value="Belleza">Belleza</option>
-              <option value="Fitness">Fitness</option>
-              <option value="Gastronomía">Gastronomía</option>
-              <option value="Viajes">Viajes</option>
-              <option value="Tecnología">Tecnología</option>
-              <option value="Bienestar">Bienestar</option>
-              <option value="Comercial">Comercial</option>
-              <option value="Inmobiliario">Inmobiliario</option>
-            </select>
-          </label>
-          <sc-if value="{{isInfluencer}}" hint-placeholder-val="{{ false }}">
-            <label class="lbl">Seguidores
-              <select class="in" value="{{filters.foll}}" onChange="{{onFoll}}">
-                <option value="all">Todos</option>
-                <option value="lt10">Menos de 10 mil</option>
-                <option value="10-50">10 mil a 50 mil</option>
-                <option value="50-200">50 mil a 200 mil</option>
-                <option value="200+">Más de 200 mil</option>
-              </select>
-            </label>
-          </sc-if>
-          <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><button class="btn btn-o btn-s" onClick="{{clearFilters}}">Limpiar filtros</button></sc-if>
-        </aside>
-        </sc-if>
+      <div class="club nof">
         <div>
-          <p class="rescount">{{resultText}}</p>
-          <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
-            <div class="empty"><p>No hay talentos con estos filtros.</p><button class="btn btn-o btn-s" onClick="{{clearFilters}}">Limpiar filtros</button></div>
-          </sc-if>
-          <div class="tgrid c3">
+          <div class="tgrid">
             <sc-for list="{{filtered}}" as="t" hint-placeholder-count="9">
               <button class="tcard" onClick="{{t.open}}" aria-label="{{t.aria}}">
-                <span class="{{t.phCls}}"><span class="ini">{{t.ini}}</span><span class="extag">Ejemplo</span></span>
+                <span class="{{t.phCls}}"><sc-if value="{{t.hasCover}}" hint-placeholder-val="{{ true }}"><img class="timg" src="{{t.cover}}" alt="" loading="lazy"></sc-if><sc-if value="{{t.noCover}}" hint-placeholder-val="{{ false }}"><span class="ini">{{t.ini}}</span></sc-if></span>
                 <span class="tinfo">
                   <span class="tname">{{t.name}}</span>
-                  <span class="tmeta">{{t.typeLabel}} · {{t.city}}</span>
+                  <span class="tmeta">{{t.typeLabel}}</span>
                 </span>
               </button>
             </sc-for>
@@ -979,26 +906,24 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
       <div class="prof">
         <div class="gal">
           <div class="{{pv.mainCls}}">
-            <span class="ini">{{pv.ini}}</span>
-            <span class="extag">Perfil de ejemplo · {{pv.mainLabel}}</span>
-            <sc-if value="{{pv.mainVideo}}" hint-placeholder-val="{{ false }}"><span class="gplay"><span><svg class="ic lg" viewBox="0 0 24 24"><path class="icf" d="M8 5.5v13l11-6.5z"></path></svg></span></span></sc-if>
+            <sc-if value="{{pv.hasCover}}" hint-placeholder-val="{{ true }}"><img class="timg" src="{{pv.mainSrc}}" alt="{{pv.name}}"></sc-if>
+            <sc-if value="{{pv.noCover}}" hint-placeholder-val="{{ false }}"><span class="ini">{{pv.ini}}</span></sc-if>
           </div>
+          <sc-if value="{{pv.manyPhotos}}" hint-placeholder-val="{{ true }}">
           <div class="gthumbs">
             <sc-for list="{{pv.gallery}}" as="g" hint-placeholder-count="5">
               <button class="{{g.cls}}" onClick="{{g.pick}}" aria-label="{{g.aria}}">
-                <sc-if value="{{g.video}}" hint-placeholder-val="{{ false }}"><svg class="ic sm" viewBox="0 0 24 24"><path class="icf" d="M8 5.5v13l11-6.5z"></path></svg></sc-if>
+                <img class="timg" src="{{g.src}}" alt="" loading="lazy">
               </button>
             </sc-for>
           </div>
+          </sc-if>
         </div>
         <div class="pinfo">
-          <span class="tagline">Perfil de ejemplo</span>
-          <h1>{{pv.name}}</h1>
+          <span class="tagline">Alpha Club</span>
+          <h1 class="tig">{{pv.name}}</h1>
           <div class="facts">
-            <span class="tagline red">{{pv.typeLabel}}</span>
-            <span class="tagline">{{pv.ageText}}</span>
-            <span class="tagline">{{pv.city}}</span>
-            <span class="tagline">{{pv.niche}}</span>
+            <sc-for list="{{pv.tags}}" as="tg" hint-placeholder-count="3"><span class="tagline red">{{tg.l}}</span></sc-for>
           </div>
           <p class="muted">{{pv.bio}}</p>
           <div class="acts">
@@ -1006,23 +931,8 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
             <button class="btn btn-o btn-w" onClick="{{pv.direct}}">Trabajar con este talento</button>
           </div>
           <div class="socials">
-            <sc-for list="{{pv.socials}}" as="so" hint-placeholder-count="2">
-              <div><span>{{so.net}} <span class="muted">{{so.h}}</span></span><b>{{so.n}} seguidores</b></div>
-            </sc-for>
+            <a class="soc" href="{{pv.igUrl}}" target="_blank" rel="noopener"><span>Instagram <span class="muted">{{pv.name}}</span></span><b>Ver perfil <svg class="ic sm" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></b></a>
           </div>
-        </div>
-      </div>
-
-      <div style="margin-top: 88px;">
-        <div class="sechead"><div><h2>Portafolio y trabajos anteriores</h2></div></div>
-        <div class="port">
-          <sc-for list="{{pv.portfolio}}" as="w" hint-placeholder-count="3">
-            <div class="pitem">
-              <span class="{{w.cls}}"><span class="extag">Ejemplo</span></span>
-              <b>{{w.title}}</b>
-              <span class="muted small">{{w.meta}}</span>
-            </div>
-          </sc-for>
         </div>
       </div>
 
@@ -1031,10 +941,10 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
         <div class="trow">
           <sc-for list="{{pv.similar}}" as="t" hint-placeholder-count="3">
             <button class="tcard" onClick="{{t.open}}" aria-label="{{t.aria}}">
-              <span class="{{t.phCls}}"><span class="ini">{{t.ini}}</span><span class="extag">Ejemplo</span></span>
+              <span class="{{t.phCls}}"><sc-if value="{{t.hasCover}}" hint-placeholder-val="{{ true }}"><img class="timg" src="{{t.cover}}" alt="" loading="lazy"></sc-if><sc-if value="{{t.noCover}}" hint-placeholder-val="{{ false }}"><span class="ini">{{t.ini}}</span></sc-if></span>
               <span class="tinfo">
                 <span class="tname">{{t.name}}</span>
-                <span class="tmeta">{{t.typeLabel}} · {{t.city}}</span>
+                <span class="tmeta">{{t.typeLabel}}</span>
               </span>
             </button>
           </sc-for>
@@ -1149,10 +1059,10 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
       <div class="strack" ref="{{setTrack}}" aria-label="Talentos de Alpha Club">
         <sc-for list="{{featured}}" as="t" hint-placeholder-count="4">
           <button class="tcard" onClick="{{t.open}}" aria-label="{{t.aria}}">
-            <span class="{{t.phCls}}"><span class="ini">{{t.ini}}</span><span class="extag">Ejemplo</span></span>
+            <span class="{{t.phCls}}"><sc-if value="{{t.hasCover}}" hint-placeholder-val="{{ true }}"><img class="timg" src="{{t.cover}}" alt="" loading="lazy"></sc-if><sc-if value="{{t.noCover}}" hint-placeholder-val="{{ false }}"><span class="ini">{{t.ini}}</span></sc-if></span>
             <span class="tinfo">
               <span class="tname">{{t.name}}</span>
-              <span class="tmeta">{{t.typeLabel}} · {{t.city}}</span>
+              <span class="tmeta">{{t.typeLabel}}</span>
             </span>
           </button>
         </sc-for>
@@ -1733,34 +1643,14 @@ textarea.ain{padding:10px;min-height:150px;resize:vertical;line-height:1.5}
 <sc-if value="{{chrome}}" hint-placeholder-val="{{ true }}">
 <footer class="foot">
   <div class="wrap">
-    <div class="fgrid">
-      <div class="fcol fbrand">
-        <svg class="logosvg" viewBox="0 0 452.72 187.48" aria-label="Alpha Media" style="height: 54px;"><path class="lg-a" d="M146.17,124.72L99.86,16.94c-2.29-5.32-6.03-9.71-10.81-12.7-4.44-2.78-9.6-4.24-14.91-4.24-5.31,0-10.47,1.47-14.91,4.24-4.79,2.99-8.52,7.38-10.81,12.7L2.33,124.13c-4.74,11.03-2.12,23.43,6.68,31.59,8.8,8.16,21.36,9.85,32,4.29l68.24-35.61c2.01-1.05,2.86-3.46,1.97-5.54l-4.47-10.38c-.99-2.31-3.74-3.29-5.97-2.12l-68.99,36c-4.69,2.45-8.26-.33-9.24-1.24-.98-.91-4.02-4.26-1.93-9.12L66.71,24.81c1.95-4.54,6.18-4.89,7.43-4.89s5.47.35,7.43,4.89l46.18,107.26-.09.04c1.8,5.64-2.21,8.98-3.55,9.91-1.42.99-6.45,3.84-11.4-.91l-2.67-2.56c-1.34-1.29-3.35-1.57-4.99-.71l-10.55,5.5c-2.62,1.37-3.13,4.9-.99,6.95l5.41,5.19c5.28,5.07,11.75,7.89,18.73,8.18.37.01.74.02,1.11.02,5.86,0,11.74-1.86,16.69-5.29,5.27-3.65,9.24-8.91,11.19-14.82,2.02-6.12,1.85-12.6-.46-18.85Z"></path><path class="lg-d" d="M153.75,78.71l-9.94,5.19c-2.01,1.05-2.86,3.46-1.97,5.54l4.47,10.38c.99,2.31,3.74,3.29,5.97,2.12l9.94-5.19c2.01-1.05,2.86-3.46,1.97-5.54l-4.47-10.38c-.99-2.31-3.74-3.29-5.97-2.12Z"></path><text class="lg-t" transform="translate(181.66 85.45)">Alpha</text><text class="lg-t" transform="translate(181.66 162.49)">Media</text></svg>
-        <p class="muted small" style="margin-top: 14px; max-width: 260px;">Ecosistema de contenido, producción y talento. Cartagena, Colombia.</p>
-      </div>
-      <div class="fcol">
-        <h4>Explora</h4>
-        <button class="flink" onClick="{{goClub}}">Talentos</button>
-        <button class="flink" onClick="{{goServicios}}">Servicios</button>
-        <button class="flink" onClick="{{goBlog}}">Blog</button>
-        <button class="flink" onClick="{{goNosotros}}">Nosotros</button>
-      </div>
-      <div class="fcol">
-        <h4>Contacto</h4>
-        <a class="flink" href="{{footWa}}" target="_blank" rel="noopener"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.5 19z"></path></svg>WhatsApp</a>
-        <a class="flink" href="#top">Instagram</a>
-        <a class="flink" href="#top">TikTok</a>
-        <a class="flink" href="#top">Facebook</a>
-      </div>
-      <div class="join">
-        <span class="eyebrow">Alpha Club</span>
-        <h3 style="font-size: 24px;">Únete como talento</h3>
-        <p class="muted small">Gratis y no exclusivo.</p>
-        <button class="btn btn-p btn-s" onClick="{{goUnete}}">Postularme</button>
-      </div>
-    </div>
-    <div class="fbase">
-      <span>© 2026 Alpha Media</span>
+    <h2 class="fword" aria-label="Alpha Media"><span>Alpha</span><span>Media<i class="fdot"></i></span></h2>
+    <div class="fline">
+      <span class="fitem">Cartagena, Colombia</span>
+      <a class="fitem flink" href="{{footWa}}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="fitem flink" href="#top">Instagram</a>
+      <a class="fitem flink" href="#top">TikTok</a>
+      <button class="fitem flink" onClick="{{goUnete}}">Únete como talento</button>
+      <span class="fitem fcopy">© 2026 Alpha Media</span>
     </div>
   </div>
 </footer>
@@ -1911,12 +1801,15 @@ class Component extends DCLogic {
     elite: ['cm', 'redes-plus', 'ed-reel', 'diseno', 'guion-copy', 'sesion', 'prod-reel']
   }; }
   static data() {
-    const T = (id, name, type, city, age, niche, followers, featured, socials, bio) => ({ id, name, type, city, age, niche, followers, featured, visible: true, socials, bio });
+    const T = (id, ig, types, g, photos, bio) => ({ id, name: '@' + ig, ig, type: types[0], types, g, photos, city: 'Cartagena', age: null, niche: '', followers: 0, featured: true, visible: true, socials: [['Instagram', '@' + ig, 0]], bio });
     const talents = [
-      T('t1', 'Valentina Ruiz', 'modelo', 'Cartagena', 24, 'Moda', 18000, true, [['Instagram', '@valentinaruiz', 18000], ['TikTok', '@valeruiz', 6400]], 'Modelo comercial y editorial con experiencia en campañas de moda y producto.'),
-      T('t2', 'Camilo Herrera', 'influencer', 'Cartagena', 29, 'Fitness', 86000, true, [['Instagram', '@camiloherrera', 86000], ['TikTok', '@camiloh.fit', 41000]], 'Entrenador y creador de contenido sobre hábitos y entrenamiento.'),
-      T('t3', 'Sofía Marín', 'creador', 'Cartagena', 26, 'Gastronomía', 32000, true, [['Instagram', '@sofiamarin', 32000], ['TikTok', '@sofiacome', 21000]], 'Creadora de contenido gastronómico: reseñas, recetas y experiencias.'),
-      T('t4', 'Andrés Pacheco', 'actor', 'Barranquilla', 34, 'Comercial', 2100, true, [['Instagram', '@andrespacheco', 2100]], 'Actor de comerciales y piezas institucionales.')
+      T('t1', 'sarairodriguezcorrea', ['modelo', 'influencer', 'creador', 'actor'], 'f', ['assets/talentos/sarairodriguezcorrea-1.jpg', 'assets/talentos/sarairodriguezcorrea-2.jpg', 'assets/talentos/sarairodriguezcorrea-3.jpg'], 'Presencia y versatilidad frente a la cámara: moda, belleza y campañas para redes.'),
+      T('t2', 'vilupemar', ['actor'], 'f', ['assets/talentos/vilupemar-1.jpg', 'assets/talentos/vilupemar-2.jpg', 'assets/talentos/vilupemar-3.jpg', 'assets/talentos/vilupemar-4.jpg', 'assets/talentos/vilupemar-5.jpg'], 'Naturalidad en cámara para comerciales, contenido de marca y piezas con historia.'),
+      T('t3', 'nerekazem', ['creador', 'influencer', 'modelo'], 'f', ['assets/talentos/nerekazem-1.jpg', 'assets/talentos/nerekazem-2.jpg', 'assets/talentos/nerekazem-3.jpg', 'assets/talentos/nerekazem-4.jpg', 'assets/talentos/nerekazem-5.jpg', 'assets/talentos/nerekazem-6.jpg', 'assets/talentos/nerekazem-7.jpg'], 'Contenido auténtico que conecta: moda, estilo de vida y colaboraciones con marcas.'),
+      T('t4', 'laumar160', ['modelo'], 'f', ['assets/talentos/laumar160-1.jpg', 'assets/talentos/laumar160-2.jpg', 'assets/talentos/laumar160-3.jpg', 'assets/talentos/laumar160-4.jpg'], 'Estilo fresco para sesiones de moda, producto y campañas de temporada.'),
+      T('t5', 'jhon_dance13', ['modelo', 'influencer', 'creador', 'actor'], 'm', ['assets/talentos/jhon_dance13-1.jpg', 'assets/talentos/jhon_dance13-2.jpg', 'assets/talentos/jhon_dance13-3.jpg', 'assets/talentos/jhon_dance13-4.jpg'], 'Energía, movimiento y carisma para reels, campañas y contenido que se siente vivo.'),
+      T('t6', 'ixsdayana_', ['modelo', 'influencer', 'creador', 'actor'], 'f', ['assets/talentos/ixsdayana_-1.jpg'], 'Cercana y versátil: modela, actúa y crea contenido para marcas que quieren conectar.'),
+      T('t7', 'ca_leb_29_', ['modelo'], 'm', ['assets/talentos/ca_leb_29_-1.jpg', 'assets/talentos/ca_leb_29_-2.jpg', 'assets/talentos/ca_leb_29_-3.jpg', 'assets/talentos/ca_leb_29_-4.jpg'], 'Actitud urbana para campañas de moda, streetwear y contenido de marca.')
     ];
     const packages = [
       { id: 'raiz', name: 'Plan Raíz Digital', price: 2000000, order: 1, visible: true, discounts: {}, tagline: 'Presencia digital sólida desde el primer mes.', note: '',
@@ -2167,12 +2060,18 @@ class Component extends DCLogic {
     };
   }
 
+  tlabels(t) {
+    const F = { modelo: 'Modelo', influencer: 'Influencer', creador: 'Creadora de contenido', actor: 'Actriz', marca: 'Marca personal' };
+    const M = { modelo: 'Modelo', influencer: 'Influencer', creador: 'Creador de contenido', actor: 'Actor', marca: 'Marca personal' };
+    const types = t.types && t.types.length && t.types[0] === t.type ? t.types : [t.type];
+    return types.map(k => (t.g === 'm' ? M : t.g === 'f' ? F : Component.types())[k] || '');
+  }
   tvm(t) {
-    const TYPES = Component.types();
-    const idx = this.state.talents.indexOf(t);
-    const ini = t.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('');
-    const typeLabel = TYPES[t.type] || '';
-    return Object.assign({}, t, { ini, typeLabel, phCls: 'ph v' + ((idx < 0 ? 0 : idx) % 4), open: () => this.openTalent(t.id), aria: t.name + ', ' + typeLabel + ', ' + t.city + ', perfil de ejemplo' });
+    const labels = this.tlabels(t);
+    const typeLabel = labels.join(' · ');
+    const photos = t.photos || [];
+    const ini = t.name.replace('@', '').slice(0, 2).toUpperCase();
+    return Object.assign({}, t, { ini, typeLabel, labels, cover: photos[0] || '', hasCover: !!photos[0], noCover: !photos[0], phCls: 'ph tph' + (photos[0] ? ' has' : ' v' + (this.state.talents.indexOf(t) % 4 + 4) % 4), open: () => this.openTalent(t.id), aria: t.name + ', ' + typeLabel });
   }
 
   wa(text) { return 'https://wa.me/573044119359?text=' + encodeURIComponent(text); }
@@ -2429,7 +2328,8 @@ class Component extends DCLogic {
       { title: 'Marcas que cuentan historias', cat: 'Contenido de valor', ig: 'https://www.instagram.com/reel/Daasoosu5PM/', cover: 'assets/portafolio/reel-2.jpg' },
       { title: 'No sé qué publicar', cat: 'Contenido de valor', ig: 'https://www.instagram.com/reel/DbjLrqGOJWu/', cover: 'assets/portafolio/reel-3.jpg' },
       { title: 'Publicar todos los días', cat: 'Contenido de valor', ig: 'https://www.instagram.com/reel/DaEozSDt5_m/', cover: 'assets/portafolio/reel-4.jpg' },
-      { title: 'Video colaboración boutique', cat: 'Video musical de baile', ig: 'https://www.instagram.com/reel/DfZ9ohhBg9B/', cover: 'assets/portafolio/reel-5.jpg' }
+      { title: 'Video colaboración boutique', cat: 'Video musical de baile', ig: 'https://www.instagram.com/reel/DfZ9ohhBg9B/', cover: 'assets/portafolio/reel-5.jpg' },
+      { title: 'Dos personas mismo trabajo', cat: 'Contenido de valor', ig: 'https://www.instagram.com/p/DgYFfaAuDPW/', cover: 'assets/portafolio/reel-6.jpg' }
     ];
   }
   setIg = (el) => {
@@ -2873,7 +2773,7 @@ class Component extends DCLogic {
 
     // catalog
     const f = s.filters;
-    const filtered = visT.filter(t => (f.type === 'all' || t.type === f.type) && (f.city === 'all' || t.city === f.city) && (f.age === 'all' || this.ageIn(t.age, f.age)) && (f.niche === 'all' || t.niche === f.niche) && (f.type !== 'influencer' || f.foll === 'all' || this.follIn(t.followers, f.foll))).map(t => this.tvm(t));
+    const filtered = visT.map(t => this.tvm(t)); const filteredOld = visT.filter(t => (f.type === 'all' || t.type === f.type) && (f.city === 'all' || t.city === f.city) && (f.age === 'all' || this.ageIn(t.age, f.age)) && (f.niche === 'all' || t.niche === f.niche) && (f.type !== 'influencer' || f.foll === 'all' || this.follIn(t.followers, f.foll))).map(t => this.tvm(t));
     const nF = ['type', 'city', 'age', 'niche', 'foll'].filter(k => f[k] !== 'all').length;
     const setF = (k, v) => this.setState(st => { const nf = Object.assign({}, st.filters, { [k]: v }); if (k === 'type' && v !== 'influencer') nf.foll = 'all'; return { filters: nf }; });
     const typeChips = [['all', 'Todos']].concat(Object.keys(TYPES).map(k => [k, TYPES[k]])).map(pair => ({ label: pair[1], cls: 'chip' + (f.type === pair[0] ? ' on' : ''), pressed: String(f.type === pair[0]), pick: () => setF('type', pair[0]) }));
@@ -2884,18 +2784,20 @@ class Component extends DCLogic {
     if (tp) {
       const base = this.tvm(tp);
       const idx = s.talents.indexOf(tp);
+      const photos = tp.photos || [];
+      const gi = photos.length ? Math.min(s.gallery, photos.length - 1) : 0;
       const kinds = ['Foto', 'Foto', 'Video', 'Foto', 'Video'];
       const inCart = !!s.cart.find(i => i.kind === 'talent' && i.id === tp.id);
       const port = tp.type === 'actor'
         ? [['Comercial de ejemplo', 'Marca de ejemplo · Video'], ['Pieza institucional de ejemplo', 'Empresa de ejemplo · Video'], ['Obra de teatro de ejemplo', 'Teatro · Presencial']]
         : [['Campaña de ejemplo', 'Marca de ejemplo · Reel'], ['Sesión editorial de ejemplo', 'Fotografía'], ['Colaboración de ejemplo', 'Contenido para redes']];
       pv = Object.assign(base, {
-        ageText: tp.age + ' años',
-        mainCls: 'gmain v' + ((idx + s.gallery) % 4), mainVideo: kinds[s.gallery] === 'Video', mainLabel: kinds[s.gallery],
-        gallery: kinds.map((k, i) => ({ cls: 'gth v' + ((idx + i) % 4) + (s.gallery === i ? ' on' : ''), video: k === 'Video', aria: k + ' ' + (i + 1), pick: () => this.setState({ gallery: i }) })),
+        mainCls: 'gmain' + (photos.length ? ' has' : ' v' + (idx % 4)), mainSrc: photos[gi] || '', manyPhotos: photos.length > 1,
+        tags: base.labels.map(l => ({ l })), igUrl: 'https://www.instagram.com/' + (tp.ig || '') + '/',
+        gallery: photos.map((src, i) => ({ src, cls: 'gth' + (gi === i ? ' on' : ''), aria: 'Foto ' + (i + 1), pick: () => this.setState({ gallery: i }) })),
         socials: tp.socials.map(x => ({ net: x[0], h: x[1], n: this.follText(x[2]) })),
         portfolio: port.map((x, i) => ({ title: x[0], meta: x[1], cls: 'ph v' + ((idx + i + 1) % 4) })),
-        similar: visT.filter(x => x.id !== tp.id && (x.type === tp.type || x.niche === tp.niche)).concat(visT.filter(x => x.id !== tp.id)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).map(x => this.tvm(x)),
+        similar: visT.filter(x => x.id !== tp.id && (x.type === tp.type)).concat(visT.filter(x => x.id !== tp.id)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).map(x => this.tvm(x)),
         add: () => this.addTalent(tp.id), addLabel: inCart ? 'Ya está en mi proyecto' : 'Agregar a mi proyecto',
         direct: () => this.go('proyecto', { direct: { kind: 'talent', id: tp.id }, sent: null, formErr: '' })
       });
@@ -2994,7 +2896,7 @@ class Component extends DCLogic {
       talents: s.talents.map(t => ({
         name: t.name, type: t.type, city: t.city,
         onName: (e) => this.updTalent(t.id, { name: e.target.value }),
-        onType: (e) => this.updTalent(t.id, { type: e.target.value }),
+        onType: (e) => this.updTalent(t.id, { type: e.target.value, types: [e.target.value] }),
         onCity: (e) => this.updTalent(t.id, { city: e.target.value }),
         featCls: sw(t.featured), featPressed: String(!!t.featured), toggleFeat: () => this.updTalent(t.id, { featured: !t.featured }),
         visCls: sw(t.visible), visPressed: String(!!t.visible), toggleVis: () => this.updTalent(t.id, { visible: !t.visible }),
